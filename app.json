@@ -1,0 +1,49 @@
+{
+ "repo": "ochagwu-compound",
+ "name": "OCHAGWU Compound",
+ "short": "Compound",
+ "pkg": "com.ochagwu.compound",
+ "ident": "OCHAGWU.OCHAGWUCompound",
+ "exe": "OchagwuCompound",
+ "color": "#0f766e",
+ "color2": "#f59e0b",
+ "tag": "Your whole family, wherever una dey \u2014 check on Mama, see the levy book, hear Papa\u2019s stories.",
+ "cat": "Social / Lifestyle",
+ "feats": [
+  "Elder 1-tap check-in + missed-check-in alert list",
+  "Family money book \u2014 ledger only, never holds money",
+  "Diaspora milestone proof (school/hospital/supplier)",
+  "Elder story-vault prompts in your language",
+  "Rotating family safe word vs cloned-voice scams",
+  "Care-task roster: who is actually going"
+ ],
+ "fields": [
+  [
+   "member",
+   "Family member",
+   "Name e.g. Mama (Bauchi)"
+  ],
+  [
+   "checkin",
+   "Check-in",
+   "Tap save = checked in today"
+  ],
+  [
+   "ledger",
+   "Money book entry",
+   "e.g. Chidi pledged 20000 burial levy"
+  ],
+  [
+   "milestone",
+   "Milestone proof",
+   "e.g. School fees paid direct to school, receipt kept"
+  ],
+  [
+   "care",
+   "Care task",
+   "e.g. Aisha visits Papa Saturday 10am"
+  ]
+ ],
+ "core": "\nfunction ledgerTotals(entries){let pledged=0,paid=0;for(const e of entries){const m=String(e).match(/(\\d[\\d,]*)/);const n=m?parseInt(m[1].replace(/,/g,'')):0;if(/paid/i.test(e))paid+=n;else pledged+=n;}return{pledged,paid,outstanding:Math.max(0,pledged-paid)};}\nfunction safeWord(dateStr){const words=['mango','kura','zuma','baobab','suya','dodo','kuli','palm'];let h=0;for(const c of dateStr)h=(h*31+c.charCodeAt(0))>>>0;return words[h%words.length]+'-'+(h%90+10);}\nfunction missedCheckins(members,checked){return members.filter(m=>!checked.includes(m));}\n",
+ "tests": "assert.deepStrictEqual(C.ledgerTotals(['Chidi pledged 20000','Ada paid 5000']),{pledged:20000,paid:5000,outstanding:15000});assert.strictEqual(C.safeWord('2026-12-23'),C.safeWord('2026-12-23'));assert.deepStrictEqual(C.missedCheckins(['Mama','Papa'],['Mama']),['Papa']);"
+}
