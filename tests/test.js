@@ -8,4 +8,9 @@ assert.deepStrictEqual(C.missedCheckins(['Mama','Papa'],[]),['Mama','Papa']);
 assert.deepStrictEqual(C.missedCheckins(['Mama'],['Mama','Papa']),[]);
 assert.ok(/^[a-z]+-\d{2}$/.test(C.safeWord('2026-12-24')));
 assert.ok(/^[a-z]+-\d{2}$/.test(C.safeWord('')));
-console.log('ALL TESTS PASS (10 assertions)');
+// Edge cases (25 Dec 2026): trailing date is not money; decimals kept; keyword without amount = 0.
+assert.deepStrictEqual(C.ledgerTotals(['Flat 3 pledged 20000 on Dec 25','Ada paid 5,000.50']),{pledged:20000,paid:5000.5,outstanding:14999.5});
+assert.deepStrictEqual(C.ledgerTotals(['School fees paid direct to school, receipt 123 kept']),{pledged:0,paid:0,outstanding:0});
+assert.deepStrictEqual(C.ledgerTotals(null),{pledged:0,paid:0,outstanding:0});
+assert.ok(/^[a-z]+-\d{2}$/.test(C.safeWord(null)));
+console.log('ALL TESTS PASS (14 assertions)');
