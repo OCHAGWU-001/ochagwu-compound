@@ -13,4 +13,8 @@ assert.deepStrictEqual(C.ledgerTotals(['Flat 3 pledged 20000 on Dec 25','Ada pai
 assert.deepStrictEqual(C.ledgerTotals(['School fees paid direct to school, receipt 123 kept']),{pledged:0,paid:0,outstanding:0});
 assert.deepStrictEqual(C.ledgerTotals(null),{pledged:0,paid:0,outstanding:0});
 assert.ok(/^[a-z]+-\d{2}$/.test(C.safeWord(null)));
-console.log('ALL TESTS PASS (14 assertions)');
+// Edge cases (26 Dec 2026): missing/corrupt saved lists must not crash.
+assert.deepStrictEqual(C.missedCheckins(null, []), []);
+assert.deepStrictEqual(C.missedCheckins(['Mama', 'Papa'], null), ['Mama', 'Papa']);
+assert.deepStrictEqual(C.missedCheckins(undefined, undefined), []);
+console.log('ALL TESTS PASS (17 assertions)');
